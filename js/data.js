@@ -2,7 +2,7 @@
  * Suvaii / Vijai Enterprises - Catalog & Configuration
  *
  * CLIENT UPDATE GUIDE:
- * - Products are supplied on a kilogram (kg) / bulk basis; rates are quoted on enquiry.
+ * - Dry mixes, soups, podis & masalas are supplied on a kilogram (kg) basis; breads (Chappathi & Poori) are supplied in bundles; rates are quoted on enquiry.
  * - Replace `image` paths inside FOOD_PRODUCTS if the client provides custom packet photos.
  */
 
@@ -20,7 +20,8 @@ const BUSINESS_CONFIG = {
   udyam: "UDYAM-TN-02-0076712",
   iec: "0416905862",
   gem: "ID Updating Soon", // TODO: Replace with verified GeM Seller ID once shared by client
-  supplyBasis: "Supplied in Kg Packs"
+  supplyBasis: "Supplied in Kg Packs",
+  breadSupplyBasis: "Supplied in Bundle Packs"
 };
 
 const CERTIFICATES = [
@@ -251,8 +252,9 @@ const FOOD_PRODUCTS = [
     category: "breads",
     categoryLabel: "Breads & Instant",
     image: "assets/images/prod-01-rte-chappathi.jpg",
-    description: "Soft, hygienically packed ready-to-eat chappathis ideal for industrial canteens, hotels, hostels, and catering.",
-    supplyNote: "Bulk & Kg Supply"
+    description: "Soft, hygienically packed ready-to-eat chappathis supplied in bundles — ideal for industrial canteens, hotels, hostels, and catering.",
+    supplyNote: "Bundle Packs • Bulk Supply",
+    unit: "bundle"
   },
   {
     id: "prod-2",
@@ -261,8 +263,9 @@ const FOOD_PRODUCTS = [
     category: "breads",
     categoryLabel: "Breads & Instant",
     image: "assets/images/prod-02-rtc-chappathi.jpg",
-    description: "Half-cooked fresh chappathis — puff up soft on a hot tawa in less than a minute.",
-    supplyNote: "Bulk & Kg Supply"
+    description: "Half-cooked fresh chappathis supplied in bundle packs — puff up soft on a hot tawa in less than a minute.",
+    supplyNote: "Bundle Packs • Bulk Supply",
+    unit: "bundle"
   },
   {
     id: "prod-3",
@@ -271,8 +274,9 @@ const FOOD_PRODUCTS = [
     category: "breads",
     categoryLabel: "Breads & Instant",
     image: "assets/images/prod-03-rtc-poori.jpg",
-    description: "Evenly rolled ready-to-fry pooris that puff golden and crisp for quick family meals.",
-    supplyNote: "Bulk & Kg Supply"
+    description: "Evenly rolled ready-to-fry pooris supplied in bundle packs that puff golden and crisp for hotels, canteens, and catering.",
+    supplyNote: "Bundle Packs • Bulk Supply",
+    unit: "bundle"
   },
   {
     id: "prod-4",

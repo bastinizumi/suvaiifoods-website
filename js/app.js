@@ -111,6 +111,7 @@
         id: item.id,
         name: item.name,
         meta: item.meta,
+        unit: item.unit || "kg",
         qty: 1
       });
     }
@@ -159,9 +160,10 @@
 
     lines.push(``, `*Selected Items:*`);
     state.basket.forEach((item, idx) => {
-      lines.push(`${idx + 1}. ${item.name} (${item.meta}) — Qty: ${item.qty} kg/packs`);
+      const unitLabel = item.unit === "bundle" ? (item.qty === 1 ? "bundle" : "bundles") : "kg/packs";
+      lines.push(`${idx + 1}. ${item.name} (${item.meta}) — Qty: ${item.qty} ${unitLabel}`);
     });
-    lines.push(``, `Please share per-kg rates, availability, and dispatch details. Thank you!`);
+    lines.push(``, `Please share rates (per kg / per bundle), availability, and dispatch details. Thank you!`);
     return lines.join("\n");
   }
 
@@ -583,7 +585,8 @@
       addToBasket({
         id: soup.id,
         name: soup.name,
-        meta: getSoupPackLabel(soup)
+        meta: getSoupPackLabel(soup),
+        unit: "kg"
       });
     });
 
@@ -600,10 +603,12 @@
       if (!btn) return;
       const prod = FOOD_PRODUCTS.find((p) => p.id === btn.dataset.id);
       if (!prod) return;
+      const packType = prod.unit === "bundle" ? "Bundle Packs" : "Kg Packs";
       addToBasket({
         id: prod.id,
         name: prod.name,
-        meta: prod.categoryLabel
+        meta: `${prod.categoryLabel} • ${packType}`,
+        unit: prod.unit || "kg"
       });
     });
 
