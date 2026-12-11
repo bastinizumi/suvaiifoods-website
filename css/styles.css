@@ -364,8 +364,8 @@ textarea {
 
 .hero-trust-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.35rem;
   padding-top: 1.4rem;
   border-top: 1px solid var(--border);
 }
@@ -1217,8 +1217,8 @@ textarea {
 
 .certificates-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.95rem;
 }
 
 .cert-card {
@@ -1268,9 +1268,13 @@ textarea {
   color: var(--forest);
 }
 
+.cert-verified.is-pending {
+  color: var(--gold-dark);
+}
+
 .cert-title {
   margin: 0 0 0.35rem;
-  font-size: 1.03rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--forest-dark);
 }
@@ -1278,13 +1282,20 @@ textarea {
 .cert-number {
   margin: 0 0 0.45rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--crimson);
   background: var(--crimson-soft);
   padding: 0.28rem 0.55rem;
   border-radius: 6px;
   word-break: break-all;
+}
+
+.cert-number.is-pending {
+  font-family: inherit;
+  color: var(--gold-dark);
+  background: var(--gold-soft);
+  word-break: normal;
 }
 
 .cert-summary {
@@ -1295,8 +1306,9 @@ textarea {
 
 .cert-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   padding-top: 0.75rem;
   border-top: 1px dashed var(--border);
 }
@@ -1960,6 +1972,12 @@ textarea {
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1140px) {
+  .certificates-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1024px) {
   .brand-logo-img {
     height: 46px;

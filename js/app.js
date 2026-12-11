@@ -321,14 +321,16 @@
     if (!certificatesGrid || typeof CERTIFICATES === "undefined") return;
     certificatesGrid.innerHTML = CERTIFICATES.map(
       (cert) => `
-      <article class="cert-card">
+      <article class="cert-card${cert.idPending ? " is-pending" : ""}">
         <div>
           <div class="cert-card-top">
             <span class="cert-badge">${escapeHtml(cert.badge)}</span>
-            <span class="cert-verified">&#10003; Verified</span>
+            <span class="cert-verified${cert.idPending ? " is-pending" : ""}">${
+              cert.idPending ? "ID Updating" : "&#10003; Verified"
+            }</span>
           </div>
           <h4 class="cert-title">${escapeHtml(cert.title)}</h4>
-          <p class="cert-number">${escapeHtml(cert.number)}</p>
+          <p class="cert-number${cert.idPending ? " is-pending" : ""}">${escapeHtml(cert.number)}</p>
           <p class="cert-summary">${escapeHtml(cert.summary)}</p>
         </div>
         <div class="cert-actions">
@@ -339,14 +341,18 @@
           >
             View Details
           </button>
-          <button
+          ${
+            cert.idPending
+              ? ""
+              : `<button
             type="button"
             class="btn btn-ghost btn-sm btn-copy-cert"
             data-cert-copy="${cert.id}"
             aria-label="Copy ${escapeHtml(cert.title)} number"
           >
             Copy ID
-          </button>
+          </button>`
+          }
         </div>
       </article>
     `
@@ -372,6 +378,10 @@
       `
       )
       .join("");
+
+    if (modalCopyCertBtn) {
+      modalCopyCertBtn.style.display = cert.idPending ? "none" : "inline-flex";
+    }
 
     if (cert.verifyUrl) {
       modalVerifyLink.href = cert.verifyUrl;

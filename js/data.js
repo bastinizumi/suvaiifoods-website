@@ -19,6 +19,7 @@ const BUSINESS_CONFIG = {
   fssai: "22421524000376",
   udyam: "UDYAM-TN-02-0076712",
   iec: "0416905862",
+  gem: "ID Updating Soon", // TODO: Replace with verified GeM Seller ID once shared by client
   supplyBasis: "Supplied in Kg Packs"
 };
 
@@ -90,6 +91,24 @@ const CERTIFICATES = [
       { label: "Registered Address", value: "Old No 40 New No 192, Vanniyar Street, Padi, Chennai - 600050" }
     ],
     verifyUrl: "https://dgft.gov.in/"
+  },
+  {
+    id: "cert-gem",
+    badge: "GeM Portal",
+    title: "GeM Seller Registration",
+    number: "ID Updating Soon",
+    idPending: true,
+    authority: "Government e-Marketplace (GeM), Govt. of India",
+    issued: "GeM Seller ID: Updating Soon",
+    summary: "Registered on GeM for institutional, industrial canteen, hotel, and bulk B2B supply across India.",
+    details: [
+      { label: "GeM Seller ID", value: "ID Updating Soon (Pending Client Confirmation)" },
+      { label: "Registered Firm", value: "VIJAI ENTERPRISES (Proprietorship)" },
+      { label: "Brand Supplied", value: "Suvaii" },
+      { label: "Supply Focus", value: "Pan-India Industrial Canteens, Hotels & Institutional Buyers" },
+      { label: "Registered Address", value: "192, Vanniyar Street, Padi, Chennai - 600050" }
+    ],
+    verifyUrl: "https://gem.gov.in/"
   }
 ];
 
