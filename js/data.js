@@ -296,8 +296,18 @@ const FOOD_PRODUCTS = [
     supplyNote: "Kg Packs • Export Ready"
   },
   {
-    id: "prod-8",
+    id: "prod-15",
     sno: 8,
+    name: "Instant Magic Powder",
+    category: "masalas",
+    categoryLabel: "Masalas & Podis",
+    image: "assets/images/prod-magic-powder.jpg",
+    description: "Versatile all-purpose South Indian seasoning masala blend for quick stir-fries, curries, and snacks.",
+    supplyNote: "Kg Packs • Export Ready"
+  },
+  {
+    id: "prod-8",
+    sno: 9,
     name: "Instant Vadakari",
     category: "breads",
     categoryLabel: "Breads & Instant",
@@ -307,7 +317,7 @@ const FOOD_PRODUCTS = [
   },
   {
     id: "prod-9",
-    sno: 9,
+    sno: 10,
     name: "Chicken 65 Masala",
     category: "masalas",
     categoryLabel: "Masalas & Podis",
@@ -317,7 +327,7 @@ const FOOD_PRODUCTS = [
   },
   {
     id: "prod-10",
-    sno: 10,
+    sno: 11,
     name: "Gobi 65 Masala",
     category: "masalas",
     categoryLabel: "Masalas & Podis",
@@ -327,7 +337,7 @@ const FOOD_PRODUCTS = [
   },
   {
     id: "prod-11",
-    sno: 11,
+    sno: 12,
     name: "Bajji Bonda Masala",
     category: "masalas",
     categoryLabel: "Masalas & Podis",
@@ -337,7 +347,7 @@ const FOOD_PRODUCTS = [
   },
   {
     id: "prod-12",
-    sno: 12,
+    sno: 13,
     name: "Instant Soup Powder",
     category: "wellness",
     categoryLabel: "Soups & Millets",
@@ -347,7 +357,7 @@ const FOOD_PRODUCTS = [
   },
   {
     id: "prod-13",
-    sno: 13,
+    sno: 14,
     name: "Organic Soup Powder",
     category: "wellness",
     categoryLabel: "Soups & Millets",
@@ -357,7 +367,7 @@ const FOOD_PRODUCTS = [
   },
   {
     id: "prod-14",
-    sno: 14,
+    sno: 15,
     name: "Millet Biscuits",
     category: "wellness",
     categoryLabel: "Soups & Millets",

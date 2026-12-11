@@ -243,7 +243,7 @@
       productGrid.innerHTML = `
         <div class="empty-state">
           <p>No products match "<strong>${escapeHtml(state.productQuery)}</strong>".</p>
-          <button type="button" class="btn btn-outline btn-sm" id="resetProductFilterBtn">Show All 14 Products</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resetProductFilterBtn">Show All 15 Products</button>
         </div>
       `;
       return;
