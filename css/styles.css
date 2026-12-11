@@ -333,6 +333,7 @@ textarea {
   height: 8px;
   border-radius: 50%;
   background: var(--forest);
+  flex-shrink: 0;
 }
 
 .hero-title {
