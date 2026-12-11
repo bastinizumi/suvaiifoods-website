@@ -244,13 +244,61 @@ const SOUP_VARIETIES = [
   }
 ];
 
+const PRODUCT_SECTIONS = [
+  {
+    id: "breads",
+    step: "01",
+    title: "Breads — Chappathi & Poori",
+    subtitle: "Fresh, soft daily Indian breads supplied in hygienic Bundle Packs for canteens, hotels & catering.",
+    highlights: ["Easy to Cook", "Easy to Handle", "Bundle Packs"],
+    betweenHighlights: [
+      { label: "Easy to Cook", note: "Tawa & kadai ready in under a minute" },
+      { label: "Premium Quality", note: "Authentic Chennai spice craftsmanship" },
+      { label: "Easy to Handle", note: "Neat bundles & bulk Kg packaging" }
+    ]
+  },
+  {
+    id: "masalas",
+    step: "02",
+    title: "Masalas, Podis & Instant Mixes",
+    subtitle: "Gobi 65, Chicken 65, Bajji Bonda, Varutha Sambar Podi (Varuthuvitta Sambar), Rasam & Instant Magic Mixes.",
+    highlights: ["Premium Quality", "Easy to Cook", "Kg Packs"],
+    betweenHighlights: [
+      { label: "Easy to Cook", note: "Quick hot-water instant soup mixes" },
+      { label: "Premium Quality", note: "Botanical herbs, veg & non-veg flavours" },
+      { label: "Easy to Handle", note: "Moisture-safe bulk & retail Kg packs" }
+    ]
+  },
+  {
+    id: "soups",
+    step: "03",
+    title: "Soup Varieties — Veg, Non-Veg, Mushroom & Herbal",
+    subtitle: "Instant Veg Soup, spiced Non-Veg Soup, creamy Mushroom Soup, and natural Organic Herbal Soup powders.",
+    highlights: ["Easy to Cook", "Premium Quality", "Easy to Handle"],
+    betweenHighlights: [
+      { label: "Premium Quality", note: "Sun-dried traditional recipes" },
+      { label: "Easy to Handle", note: "Light, crisp cartons ready for transport" },
+      { label: "Easy to Cook", note: "Fry crisp or serve straight from pack" }
+    ]
+  },
+  {
+    id: "crispy",
+    step: "04",
+    title: "Appalam, Rice Vadagam & Millet Snacks",
+    subtitle: "Traditional crisp South Indian appalams, sun-dried rice vadagam, and wholesome baked millet biscuits.",
+    highlights: ["Premium Quality", "Easy to Handle", "Kg Packs"],
+    betweenHighlights: []
+  }
+];
+
 const FOOD_PRODUCTS = [
   {
     id: "prod-1",
     sno: 1,
     name: "Ready-to-Eat Chappathis",
     category: "breads",
-    categoryLabel: "Breads & Instant",
+    categoryLabel: "Chappathi & Poori",
+    qualityTag: "Easy to Handle",
     image: "assets/images/prod-01-rte-chappathi.jpg",
     description: "Soft, hygienically packed ready-to-eat chappathis supplied in bundles — ideal for industrial canteens, hotels, hostels, and catering.",
     supplyNote: "Bundle Packs • Bulk Supply",
@@ -261,7 +309,8 @@ const FOOD_PRODUCTS = [
     sno: 2,
     name: "Ready-to-Cook Chappathi",
     category: "breads",
-    categoryLabel: "Breads & Instant",
+    categoryLabel: "Chappathi & Poori",
+    qualityTag: "Easy to Cook",
     image: "assets/images/prod-02-rtc-chappathi.jpg",
     description: "Half-cooked fresh chappathis supplied in bundle packs — puff up soft on a hot tawa in less than a minute.",
     supplyNote: "Bundle Packs • Bulk Supply",
@@ -272,130 +321,154 @@ const FOOD_PRODUCTS = [
     sno: 3,
     name: "Ready-to-Cook Poori",
     category: "breads",
-    categoryLabel: "Breads & Instant",
+    categoryLabel: "Chappathi & Poori",
+    qualityTag: "Easy to Cook",
     image: "assets/images/prod-03-rtc-poori.jpg",
     description: "Evenly rolled ready-to-fry pooris supplied in bundle packs that puff golden and crisp for hotels, canteens, and catering.",
     supplyNote: "Bundle Packs • Bulk Supply",
     unit: "bundle"
   },
   {
-    id: "prod-4",
+    id: "prod-10",
     sno: 4,
-    name: "Appalams (Pappads)",
-    category: "crispy",
-    categoryLabel: "Appalam & Vadagam",
-    image: "assets/images/prod-04-appalam.jpg",
-    description: "Crispy, traditional South Indian appalams crafted for everyday meals and festive feasts.",
+    name: "Gobi 65 Masala",
+    category: "masalas",
+    categoryLabel: "Masalas & Podis",
+    qualityTag: "Easy to Cook",
+    image: "assets/images/masala-gobi65.jpg",
+    description: "Crispy Gobi 65 cauliflower coating blend — just add ginger-garlic paste for golden restaurant crunch.",
     supplyNote: "Kg Packs • Export Ready"
   },
   {
-    id: "prod-5",
+    id: "prod-9",
     sno: 5,
-    name: "Rice Vadagam",
-    category: "crispy",
-    categoryLabel: "Appalam & Vadagam",
-    image: "assets/images/prod-05-rice-vadagam.jpg",
-    description: "Sun-dried crunchy rice vadagam that fries light and airy as a classic meal accompaniment.",
+    name: "Chicken 65 Masala",
+    category: "masalas",
+    categoryLabel: "Masalas & Podis",
+    qualityTag: "Premium Quality",
+    image: "assets/images/prod-09-chicken-65.jpg",
+    description: "Crispy, bold spice coating mix crafted for authentic Chennai-style Chicken 65 at hotels, events, and home.",
+    supplyNote: "Kg Packs • Export Ready"
+  },
+  {
+    id: "prod-11",
+    sno: 6,
+    name: "Bajji Bonda Masala",
+    category: "masalas",
+    categoryLabel: "Masalas & Podis",
+    qualityTag: "Easy to Cook",
+    image: "assets/images/prod-11-bajji-bonda.jpg",
+    description: "Light, crispy batter mix formulated for golden evening bajjis and bondas without excess oil.",
     supplyNote: "Kg Packs • Export Ready"
   },
   {
     id: "prod-6",
-    sno: 6,
-    name: "Varutha Sambar Podi",
+    sno: 7,
+    name: "Varutha Sambar Podi (Varuthuvitta Sambar)",
     category: "masalas",
     categoryLabel: "Masalas & Podis",
+    qualityTag: "Premium Quality",
     image: "assets/images/prod-06-sambar-podi.jpg",
-    description: "Slow-roasted aromatic lentils and whole spices ground for authentic Chennai-style sambar.",
+    description: "Slow-roasted aromatic lentils and whole spices ground for authentic Chennai-style varuthuvitta sambar.",
     supplyNote: "Kg Packs • Export Ready"
   },
   {
     id: "prod-7",
-    sno: 7,
+    sno: 8,
     name: "Kollu Rasam Powder",
     category: "masalas",
     categoryLabel: "Masalas & Podis",
+    qualityTag: "Easy to Cook",
     image: "assets/images/prod-07-kollu-rasam.jpg",
-    description: "Traditional horse gram rasam blend balanced with black pepper, cumin, and curry aroma.",
+    description: "Traditional horse gram rasam blend balanced with black pepper, cumin, and fragrant curry aroma.",
     supplyNote: "Kg Packs • Export Ready"
   },
   {
     id: "prod-15",
-    sno: 8,
+    sno: 9,
     name: "Instant Magic Powder",
     category: "masalas",
     categoryLabel: "Masalas & Podis",
+    qualityTag: "Easy to Handle",
     image: "assets/images/prod-magic-powder.jpg",
     description: "Versatile all-purpose South Indian seasoning masala blend for quick stir-fries, curries, and snacks.",
     supplyNote: "Kg Packs • Export Ready"
   },
   {
     id: "prod-8",
-    sno: 9,
+    sno: 10,
     name: "Instant Vadakari",
-    category: "breads",
-    categoryLabel: "Breads & Instant",
+    category: "masalas",
+    categoryLabel: "Masalas & Podis",
+    qualityTag: "Easy to Handle",
     image: "assets/images/prod-08-vadakari.jpg",
-    description: "Homestyle Chennai vadakari mix ready quickly — pairs perfectly with idli, dosa, or chapathi.",
+    description: "Homestyle Chennai vadakari instant mix ready quickly — pairs perfectly with idli, dosa, or chapathi.",
     supplyNote: "Kg Packs • Pan-India"
   },
   {
-    id: "prod-9",
-    sno: 10,
-    name: "Chicken 65 Masala",
-    category: "masalas",
-    categoryLabel: "Masalas & Podis",
-    image: "assets/images/prod-09-chicken-65.jpg",
-    description: "Crispy, bold spice coating mix crafted for restaurant-style Chicken 65 at home or events.",
-    supplyNote: "Kg Packs • Export Ready"
-  },
-  {
-    id: "prod-10",
-    sno: 11,
-    name: "Gobi 65 Masala",
-    category: "masalas",
-    categoryLabel: "Masalas & Podis",
-    image: "assets/images/masala-gobi65.jpg",
-    description: "Crispy Gobi 65 cauliflower coating blend — just add ginger-garlic paste for golden crunch.",
-    supplyNote: "Kg Packs • Export Ready"
-  },
-  {
-    id: "prod-11",
-    sno: 12,
-    name: "Bajji Bonda Masala",
-    category: "masalas",
-    categoryLabel: "Masalas & Podis",
-    image: "assets/images/prod-11-bajji-bonda.jpg",
-    description: "Light, crispy batter mix formulated for golden evening bajjis and bondas without excess oil.",
-    supplyNote: "Kg Packs • Export Ready"
-  },
-  {
     id: "prod-12",
-    sno: 13,
-    name: "Instant Soup Powder",
-    category: "wellness",
-    categoryLabel: "Soups & Millets",
+    sno: 11,
+    name: "Instant Soup Powder (Veg & Classic)",
+    category: "soups",
+    categoryLabel: "Soup Varieties",
+    qualityTag: "Easy to Cook",
     image: "assets/images/prod-12-instant-soup.jpg",
-    description: "Quick-mix Suvaii soup powders across classic and herbal flavours — ready in hot water.",
+    description: "Quick-mix Suvaii soup powders covering Veg Soup, Tomato, Pepper & Sweet Corn — ready instantly in hot water.",
     supplyNote: "Kg Packs • Export Ready"
+  },
+  {
+    id: "prod-16",
+    sno: 12,
+    name: "Non-Veg & Mushroom Soup Powder",
+    category: "soups",
+    categoryLabel: "Soup Varieties",
+    qualityTag: "Premium Quality",
+    image: "assets/images/prod-16-nonveg-mushroom-soup.jpg",
+    description: "Richly spiced Non-Veg Soup and creamy Mushroom Soup powder blends formulated for hotels, canteens & catering.",
+    supplyNote: "Kg Packs • Bulk Supply"
   },
   {
     id: "prod-13",
-    sno: 14,
-    name: "Organic Soup Powder",
-    category: "wellness",
-    categoryLabel: "Soups & Millets",
+    sno: 13,
+    name: "Organic Soup Powder (Herbal)",
+    category: "soups",
+    categoryLabel: "Soup Varieties",
+    qualityTag: "Easy to Handle",
     image: "assets/images/prod-13-organic-soup.jpg",
-    description: "Natural, minimally processed herbal & botanical soup blends focused on pure ingredients.",
+    description: "Natural, minimally processed Moringa, Pirandai & Thoothuvalai herbal blends focused on pure wellness.",
+    supplyNote: "Kg Packs • Export Ready"
+  },
+  {
+    id: "prod-4",
+    sno: 14,
+    name: "Appalams (Pappads)",
+    category: "crispy",
+    categoryLabel: "Appalam, Vadagam & Snacks",
+    qualityTag: "Premium Quality",
+    image: "assets/images/prod-04-appalam.jpg",
+    description: "Crispy, traditional South Indian appalams crafted for everyday meals, canteens, and festive feasts.",
+    supplyNote: "Kg Packs • Export Ready"
+  },
+  {
+    id: "prod-5",
+    sno: 15,
+    name: "Rice Vadagam",
+    category: "crispy",
+    categoryLabel: "Appalam, Vadagam & Snacks",
+    qualityTag: "Easy to Handle",
+    image: "assets/images/prod-05-rice-vadagam.jpg",
+    description: "Sun-dried crunchy rice vadagam that fries light and airy as a classic South Indian meal accompaniment.",
     supplyNote: "Kg Packs • Export Ready"
   },
   {
     id: "prod-14",
-    sno: 15,
+    sno: 16,
     name: "Millet Biscuits",
-    category: "wellness",
-    categoryLabel: "Soups & Millets",
+    category: "crispy",
+    categoryLabel: "Appalam, Vadagam & Snacks",
+    qualityTag: "Premium Quality",
     image: "assets/images/millet-biscuits.jpg",
-    description: "Crunchy, wholesome baked millet biscuits ideal for tea-time snacking and kids' tiffin.",
+    description: "Crunchy, wholesome baked millet biscuits ideal for institutional tea-time snacking and retail distribution.",
     supplyNote: "Kg Packs • Export Ready"
   }
 ];

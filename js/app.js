@@ -227,6 +227,41 @@
       .join("");
   }
 
+  function renderProductCard(prod) {
+    const qty = getItemQty(prod.id);
+    return `
+      <article class="product-card">
+        <div class="product-thumb">
+          <img src="${prod.image}" alt="${escapeHtml(prod.name)}" loading="lazy" />
+          <span class="product-sno">#${String(prod.sno).padStart(2, "0")}</span>
+          ${
+            prod.qualityTag
+              ? `<span class="product-quality-pill">${escapeHtml(prod.qualityTag)}</span>`
+              : ""
+          }
+          <span class="product-cat-pill">${escapeHtml(prod.categoryLabel)}</span>
+        </div>
+        <div class="product-body">
+          <div>
+            <h3 class="product-title">${escapeHtml(prod.name)}</h3>
+            <p class="product-desc">${escapeHtml(prod.description)}</p>
+          </div>
+          <div class="product-footer">
+            <span class="supply-badge">${escapeHtml(prod.supplyNote)}</span>
+            <button
+              type="button"
+              class="add-item-btn ${qty > 0 ? "added" : ""}"
+              data-add-type="product"
+              data-id="${prod.id}"
+            >
+              ${qty > 0 ? `Added (${qty})` : "+ Add to Enquiry"}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
   function renderProducts() {
     const query = state.productQuery.trim().toLowerCase();
     const filtered = FOOD_PRODUCTS.filter((prod) => {
@@ -236,11 +271,13 @@
         !query ||
         prod.name.toLowerCase().includes(query) ||
         prod.description.toLowerCase().includes(query) ||
-        prod.categoryLabel.toLowerCase().includes(query);
+        prod.categoryLabel.toLowerCase().includes(query) ||
+        (prod.qualityTag && prod.qualityTag.toLowerCase().includes(query));
       return matchesFilter && matchesSearch;
     });
 
     if (filtered.length === 0) {
+      productGrid.classList.remove("is-grouped");
       productGrid.innerHTML = `
         <div class="empty-state">
           <p>No products match "<strong>${escapeHtml(state.productQuery)}</strong>".</p>
@@ -250,37 +287,63 @@
       return;
     }
 
-    productGrid.innerHTML = filtered
-      .map((prod) => {
-        const qty = getItemQty(prod.id);
-        return `
-          <article class="product-card">
-            <div class="product-thumb">
-              <img src="${prod.image}" alt="${escapeHtml(prod.name)}" loading="lazy" />
-              <span class="product-sno">#${String(prod.sno).padStart(2, "0")}</span>
-              <span class="product-cat-pill">${escapeHtml(prod.categoryLabel)}</span>
-            </div>
-            <div class="product-body">
+    const useGrouped =
+      state.productFilter === "all" &&
+      !query &&
+      typeof PRODUCT_SECTIONS !== "undefined" &&
+      Array.isArray(PRODUCT_SECTIONS);
+
+    if (!useGrouped) {
+      productGrid.classList.remove("is-grouped");
+      productGrid.innerHTML = filtered.map((prod) => renderProductCard(prod)).join("");
+      return;
+    }
+
+    productGrid.classList.add("is-grouped");
+    productGrid.innerHTML = PRODUCT_SECTIONS.map((section, idx) => {
+      const sectionItems = filtered.filter((prod) => prod.category === section.id);
+      if (sectionItems.length === 0) return "";
+      const betweenHtml =
+        idx < PRODUCT_SECTIONS.length - 1 && section.betweenHighlights && section.betweenHighlights.length
+          ? `
+          <div class="catalog-mid-ribbon" aria-label="Product highlights">
+            ${section.betweenHighlights
+              .map(
+                (hl) => `
+              <div class="mid-ribbon-pill">
+                <strong>${escapeHtml(hl.label)}</strong>
+                <span>${escapeHtml(hl.note)}</span>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `
+          : "";
+
+      return `
+        <section class="catalog-group" data-group="${escapeHtml(section.id)}">
+          <div class="catalog-group-header">
+            <div class="catalog-group-heading">
+              <span class="catalog-group-step">${escapeHtml(section.step)}</span>
               <div>
-                <h3 class="product-title">${escapeHtml(prod.name)}</h3>
-                <p class="product-desc">${escapeHtml(prod.description)}</p>
-              </div>
-              <div class="product-footer">
-                <span class="supply-badge">${escapeHtml(prod.supplyNote)}</span>
-                <button
-                  type="button"
-                  class="add-item-btn ${qty > 0 ? "added" : ""}"
-                  data-add-type="product"
-                  data-id="${prod.id}"
-                >
-                  ${qty > 0 ? `Added (${qty})` : "+ Add to Enquiry"}
-                </button>
+                <h3 class="catalog-group-title">${escapeHtml(section.title)}</h3>
+                <p class="catalog-group-sub">${escapeHtml(section.subtitle)}</p>
               </div>
             </div>
-          </article>
-        `;
-      })
-      .join("");
+            <div class="catalog-group-tags">
+              ${(section.highlights || [])
+                .map((tag) => `<span class="group-quality-tag">${escapeHtml(tag)}</span>`)
+                .join("")}
+            </div>
+          </div>
+          <div class="product-cards-grid">
+            ${sectionItems.map((prod) => renderProductCard(prod)).join("")}
+          </div>
+        </section>
+        ${betweenHtml}
+      `;
+    }).join("");
   }
 
   function updateBasketUI() {
