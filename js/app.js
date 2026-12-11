@@ -181,7 +181,7 @@
       soupGrid.innerHTML = `
         <div class="empty-state">
           <p>No soup varieties match "<strong>${escapeHtml(state.soupQuery)}</strong>".</p>
-          <button type="button" class="btn btn-outline btn-sm" id="resetSoupFilterBtn">Show All 16 Soups</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resetSoupFilterBtn">Show All Soups</button>
         </div>
       `;
       return;

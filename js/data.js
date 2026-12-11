@@ -352,7 +352,7 @@ const FOOD_PRODUCTS = [
     category: "wellness",
     categoryLabel: "Soups & Millets",
     image: "assets/images/prod-12-instant-soup.jpg",
-    description: "Quick-mix Suvaii soup powders across 16 classic and herbal flavours — ready in hot water.",
+    description: "Quick-mix Suvaii soup powders across classic and herbal flavours — ready in hot water.",
     supplyNote: "Kg Packs • Export Ready"
   },
   {
