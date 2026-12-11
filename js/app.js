@@ -1,5 +1,97 @@
-(() => {
+/**
+ * Suvaii / Vijai Enterprises - Pure Vanilla JS Interactions
+ * Operates directly on the static HTML cards and sections in index.html.
+ */
+(function () {
   "use strict";
+
+  const BUSINESS_CONFIG = {
+    brandName: "Suvaii",
+    companyName: "Vijai Enterprises",
+    whatsappNumber: "919080440677",
+    phoneDisplay: "+91 90804 40677",
+    email: "info@suvaiifoods.com",
+    enquiryEmail: "enquiry@suvaiifoods.com"
+  };
+
+  const CERTIFICATES = {
+    "cert-fssai": {
+      id: "cert-fssai",
+      badge: "Food Safety",
+      title: "FSSAI Registration",
+      number: "22421524000376",
+      authority: "Food Safety and Standards Authority of India",
+      details: [
+        { label: "Registration No.", value: "22421524000376" },
+        { label: "Enterprise Name", value: "VIJAI ENTERPRISES" },
+        { label: "Compliance Scope", value: "Food Manufacturing, Packaging & Supply" },
+        { label: "Location", value: "192, Vanniyar Street, Padi, Chennai - 600050" }
+      ],
+      verifyUrl: "https://foscos.fssai.gov.in/"
+    },
+    "cert-gst": {
+      id: "cert-gst",
+      badge: "Tax Compliance",
+      title: "GST Registration (Form REG-06)",
+      number: "33BJBPS3963F1Z7",
+      authority: "Government of India — Goods & Services Tax",
+      details: [
+        { label: "GSTIN", value: "33BJBPS3963F1Z7" },
+        { label: "Trade Name", value: "VIJAI ENTERPRISES" },
+        { label: "Constitution / Type", value: "Proprietorship (Regular)" },
+        { label: "Date of Liability", value: "01/07/2017" },
+        { label: "Certificate Issue Date", value: "02/08/2018" }
+      ],
+      verifyUrl: "https://services.gst.gov.in/services/searchtp"
+    },
+    "cert-udyam": {
+      id: "cert-udyam",
+      badge: "MSME Manufacturing",
+      title: "Udyam Registration Certificate",
+      number: "UDYAM-TN-02-0076712",
+      authority: "Ministry of MSME, Government of India",
+      details: [
+        { label: "Udyam Reg. No.", value: "UDYAM-TN-02-0076712" },
+        { label: "Enterprise Name", value: "VIJAI ENTERPRISES (Micro — Manufacturing)" },
+        { label: "Incorporated", value: "11/12/2010" },
+        { label: "Udyam Reg. Date", value: "20/08/2021" },
+        { label: "Registered Activities", value: "Spices processing (10795), Papads & Appalam (10796), Grain milling (10614)" },
+        { label: "Official Address", value: "Door No 192/N 40, Vanniyar Street, Padi, Chennai - 600050" }
+      ],
+      verifyUrl: "https://udyamregistration.gov.in/"
+    },
+    "cert-iec": {
+      id: "cert-iec",
+      badge: "Global Export / Import",
+      title: "Importer-Exporter Code (IEC)",
+      number: "0416905862",
+      authority: "DGFT — Ministry of Commerce & Industry, Govt. of India",
+      details: [
+        { label: "IEC Number", value: "0416905862" },
+        { label: "Firm Name", value: "VIJAI ENTERPRISES (Proprietorship)" },
+        { label: "Issue Date", value: "26/05/2016 (Last Modified: 13/05/2022)" },
+        { label: "File Reference", value: "CHNIECPAMEND00003938AM23" },
+        { label: "Registered Address", value: "Old No 40 New No 192, Vanniyar Street, Padi, Chennai - 600050" }
+      ],
+      verifyUrl: "https://dgft.gov.in/"
+    },
+    "cert-gem": {
+      id: "cert-gem",
+      badge: "GeM Portal",
+      title: "GeM Seller Registration",
+      number: "ID Updating Soon",
+      idPending: true, // TODO: Replace with verified GeM Seller ID once shared by client
+      authority: "Government e-Marketplace (GeM), Govt. of India",
+      details: [
+        { label: "GeM Seller ID", value: "ID Updating Soon (Pending Client Confirmation)" },
+        { label: "Registered Firm", value: "VIJAI ENTERPRISES (Proprietorship)" },
+        { label: "Brand Supplied", value: "Suvaii" },
+        { label: "Supply Focus", value: "Pan-India Industrial Canteens, Hotels & Institutional Buyers" },
+        { label: "Registered Address", value: "192, Vanniyar Street, Padi, Chennai - 600050" }
+      ],
+      verifyUrl: "https://gem.gov.in/"
+    }
+  };
 
   const STORAGE_KEY = "suvaii_enquiry_basket_v1";
 
@@ -13,36 +105,43 @@
 
   // DOM References
   const siteHeader = document.getElementById("siteHeader");
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const mainNav = document.getElementById("mainNav");
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 
+  const soupGrid = document.getElementById("soupGrid");
   const soupFilterTabs = document.getElementById("soupFilterTabs");
   const soupSearchInput = document.getElementById("soupSearchInput");
-  const soupGrid = document.getElementById("soupGrid");
   const soupTierButtons = document.querySelectorAll("[data-soup-tier]");
-  const showcaseGrid = document.getElementById("showcaseGrid");
+  const soupEmptyState = document.getElementById("soupEmptyState");
+  const soupEmptyQuery = document.getElementById("soupEmptyQuery");
+  const resetSoupFilterBtn = document.getElementById("resetSoupFilterBtn");
 
+  const showcaseGrid = document.getElementById("showcaseGrid");
+  const productGrid = document.getElementById("productGrid");
   const productFilterTabs = document.getElementById("productFilterTabs");
   const productSearchInput = document.getElementById("productSearchInput");
-  const productGrid = document.getElementById("productGrid");
+  const productEmptyState = document.getElementById("productEmptyState");
+  const productEmptyQuery = document.getElementById("productEmptyQuery");
+  const resetProductFilterBtn = document.getElementById("resetProductFilterBtn");
 
+  const basketDrawer = document.getElementById("basketDrawer");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
   const openBasketBtn = document.getElementById("openBasketBtn");
   const closeBasketBtn = document.getElementById("closeBasketBtn");
-  const drawerBackdrop = document.getElementById("drawerBackdrop");
-  const basketDrawer = document.getElementById("basketDrawer");
   const basketCount = document.getElementById("basketCount");
   const basketItemsContainer = document.getElementById("basketItemsContainer");
   const basketFooter = document.getElementById("basketFooter");
   const basketOrderMode = document.getElementById("basketOrderMode");
   const basketCustomerInfo = document.getElementById("basketCustomerInfo");
-  const checkoutWhatsappBtn = document.getElementById("checkoutWhatsappBtn");
   const copyEnquiryBtn = document.getElementById("copyEnquiryBtn");
+  const checkoutWhatsappBtn = document.getElementById("checkoutWhatsappBtn");
   const clearBasketBtn = document.getElementById("clearBasketBtn");
 
   const contactForm = document.getElementById("contactForm");
   const enquiryTypeSelect = document.getElementById("enquiryType");
   const tradeEnquireBtn = document.getElementById("tradeEnquireBtn");
   const sendEmailBtn = document.getElementById("sendEmailBtn");
+
   const certificatesGrid = document.getElementById("certificatesGrid");
   const certModalBackdrop = document.getElementById("certModalBackdrop");
   const certModal = document.getElementById("certModal");
@@ -54,6 +153,7 @@
   const modalCopyCertBtn = document.getElementById("modalCopyCertBtn");
   const modalVerifyLink = document.getElementById("modalVerifyLink");
   const modalRequestCertBtn = document.getElementById("modalRequestCertBtn");
+
   const toastEl = document.getElementById("toast");
   const currentYearEl = document.getElementById("currentYear");
 
@@ -79,6 +179,7 @@
   }
 
   function showToast(message) {
+    if (!toastEl) return;
     toastEl.textContent = message;
     toastEl.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
@@ -87,19 +188,18 @@
     }, 2400);
   }
 
-  function getSoupPackLabel(soup) {
-    if (soup.tier === "herbal") {
-      return "Herbal • Kg Packs";
-    }
-    if (soup.category === "special") {
-      return "Special • Kg Packs";
-    }
-    return "Classic • Kg Packs";
-  }
-
   function getItemQty(id) {
     const found = state.basket.find((item) => item.id === id);
     return found ? found.qty : 0;
+  }
+
+  function syncAddButtons() {
+    document.querySelectorAll("[data-add-type]").forEach((btn) => {
+      const qty = getItemQty(btn.dataset.id);
+      const defaultLabel = btn.dataset.addType === "soup" ? "+ Add" : "+ Add to Enquiry";
+      btn.classList.toggle("added", qty > 0);
+      btn.textContent = qty > 0 ? `Added (${qty})` : defaultLabel;
+    });
   }
 
   function addToBasket(item) {
@@ -117,8 +217,7 @@
     }
     saveBasket();
     updateBasketUI();
-    renderSoups();
-    renderProducts();
+    syncAddButtons();
     showToast(`Added "${item.name}" to enquiry list`);
   }
 
@@ -131,21 +230,19 @@
     }
     saveBasket();
     updateBasketUI();
-    renderSoups();
-    renderProducts();
+    syncAddButtons();
   }
 
   function clearBasket() {
     state.basket = [];
     saveBasket();
     updateBasketUI();
-    renderSoups();
-    renderProducts();
+    syncAddButtons();
     showToast("Enquiry list cleared");
   }
 
   function formatEnquiryMessage() {
-    const mode = basketOrderMode.value || "Retail";
+    const mode = basketOrderMode.value || "Pan-India Wholesale / Distributor";
     const info = basketCustomerInfo.value.trim();
     const lines = [
       `Hello *${BUSINESS_CONFIG.companyName} (${BUSINESS_CONFIG.brandName})*,`,
@@ -167,188 +264,75 @@
     return lines.join("\n");
   }
 
-  function renderSoups() {
+  function filterSoups() {
+    if (!soupGrid) return;
     const query = state.soupQuery.trim().toLowerCase();
-    const filtered = SOUP_VARIETIES.filter((soup) => {
-      const matchesFilter =
-        state.soupFilter === "all" || soup.category === state.soupFilter;
-      const matchesSearch =
-        !query ||
-        soup.name.toLowerCase().includes(query) ||
-        soup.note.toLowerCase().includes(query);
-      return matchesFilter && matchesSearch;
+    const cards = soupGrid.querySelectorAll(".soup-card");
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cat = card.dataset.category || "";
+      const searchable = `${card.dataset.search || ""} ${card.textContent || ""}`.toLowerCase();
+      const matchesFilter = state.soupFilter === "all" || cat === state.soupFilter;
+      const matchesQuery = !query || searchable.includes(query);
+      const isVisible = matchesFilter && matchesQuery;
+      card.hidden = !isVisible;
+      if (isVisible) visibleCount += 1;
     });
 
-    if (filtered.length === 0) {
-      soupGrid.innerHTML = `
-        <div class="empty-state">
-          <p>No soup varieties match "<strong>${escapeHtml(state.soupQuery)}</strong>".</p>
-          <button type="button" class="btn btn-outline btn-sm" id="resetSoupFilterBtn">Show All Soups</button>
-        </div>
-      `;
-      return;
+    if (soupEmptyState) {
+      soupEmptyState.hidden = visibleCount > 0;
+      if (soupEmptyQuery) soupEmptyQuery.textContent = state.soupQuery;
     }
-
-    soupGrid.innerHTML = filtered
-      .map((soup) => {
-        const qty = getItemQty(soup.id);
-        const categoryText =
-          soup.category === "herbal"
-            ? "Herbal"
-            : soup.category === "special"
-            ? "Non-Veg"
-            : "Classic";
-        const pillClass = `pill-${soup.category}`;
-        const packText = getSoupPackLabel(soup);
-
-        return `
-          <article class="soup-card">
-            <div>
-              <div class="soup-card-top">
-                <span class="pill-badge ${pillClass}">${categoryText}</span>
-              </div>
-              <h3 class="soup-name">${escapeHtml(soup.name)}</h3>
-              <p class="soup-note">${escapeHtml(soup.note)}</p>
-            </div>
-            <div class="soup-card-footer">
-              <span class="soup-rate ask">${escapeHtml(packText)}</span>
-              <button
-                type="button"
-                class="add-item-btn ${qty > 0 ? "added" : ""}"
-                data-add-type="soup"
-                data-id="${soup.id}"
-              >
-                ${qty > 0 ? `Added (${qty})` : "+ Add"}
-              </button>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
   }
 
-  function renderProductCard(prod) {
-    const qty = getItemQty(prod.id);
-    return `
-      <article class="product-card">
-        <div class="product-thumb">
-          <img src="${prod.image}" alt="${escapeHtml(prod.name)}" loading="lazy" />
-          <span class="product-sno">#${String(prod.sno).padStart(2, "0")}</span>
-          ${
-            prod.qualityTag
-              ? `<span class="product-quality-pill">${escapeHtml(prod.qualityTag)}</span>`
-              : ""
-          }
-          <span class="product-cat-pill">${escapeHtml(prod.categoryLabel)}</span>
-        </div>
-        <div class="product-body">
-          <div>
-            <h3 class="product-title">${escapeHtml(prod.name)}</h3>
-            <p class="product-desc">${escapeHtml(prod.description)}</p>
-          </div>
-          <div class="product-footer">
-            <span class="supply-badge">${escapeHtml(prod.supplyNote)}</span>
-            <button
-              type="button"
-              class="add-item-btn ${qty > 0 ? "added" : ""}"
-              data-add-type="product"
-              data-id="${prod.id}"
-            >
-              ${qty > 0 ? `Added (${qty})` : "+ Add to Enquiry"}
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  }
-
-  function renderProducts() {
+  function filterProducts() {
+    if (!productGrid) return;
     const query = state.productQuery.trim().toLowerCase();
-    const filtered = FOOD_PRODUCTS.filter((prod) => {
-      const matchesFilter =
-        state.productFilter === "all" || prod.category === state.productFilter;
-      const matchesSearch =
-        !query ||
-        prod.name.toLowerCase().includes(query) ||
-        prod.description.toLowerCase().includes(query) ||
-        prod.categoryLabel.toLowerCase().includes(query) ||
-        (prod.qualityTag && prod.qualityTag.toLowerCase().includes(query));
-      return matchesFilter && matchesSearch;
+    const groups = productGrid.querySelectorAll(".catalog-group");
+    const ribbons = productGrid.querySelectorAll(".catalog-mid-ribbon");
+    const isGrouped = state.productFilter === "all" && !query;
+    let totalVisible = 0;
+
+    groups.forEach((group) => {
+      const cards = group.querySelectorAll(".product-card");
+      let groupVisible = 0;
+
+      cards.forEach((card) => {
+        const cat = card.dataset.category || "";
+        const searchable = `${card.dataset.search || ""} ${card.textContent || ""}`.toLowerCase();
+        const matchesFilter = state.productFilter === "all" || cat === state.productFilter;
+        const matchesQuery = !query || searchable.includes(query);
+        const isVisible = matchesFilter && matchesQuery;
+        card.hidden = !isVisible;
+        if (isVisible) {
+          groupVisible += 1;
+          totalVisible += 1;
+        }
+      });
+
+      group.hidden = groupVisible === 0;
     });
 
-    if (filtered.length === 0) {
-      productGrid.classList.remove("is-grouped");
-      productGrid.innerHTML = `
-        <div class="empty-state">
-          <p>No products match "<strong>${escapeHtml(state.productQuery)}</strong>".</p>
-          <button type="button" class="btn btn-outline btn-sm" id="resetProductFilterBtn">Show All Products</button>
-        </div>
-      `;
-      return;
+    ribbons.forEach((ribbon) => {
+      ribbon.hidden = !isGrouped;
+    });
+
+    productGrid.classList.toggle("is-grouped", isGrouped && totalVisible > 0);
+
+    if (productEmptyState) {
+      productEmptyState.hidden = totalVisible > 0;
+      if (productEmptyQuery) productEmptyQuery.textContent = state.productQuery;
     }
-
-    const useGrouped =
-      state.productFilter === "all" &&
-      !query &&
-      typeof PRODUCT_SECTIONS !== "undefined" &&
-      Array.isArray(PRODUCT_SECTIONS);
-
-    if (!useGrouped) {
-      productGrid.classList.remove("is-grouped");
-      productGrid.innerHTML = filtered.map((prod) => renderProductCard(prod)).join("");
-      return;
-    }
-
-    productGrid.classList.add("is-grouped");
-    productGrid.innerHTML = PRODUCT_SECTIONS.map((section, idx) => {
-      const sectionItems = filtered.filter((prod) => prod.category === section.id);
-      if (sectionItems.length === 0) return "";
-      const betweenHtml =
-        idx < PRODUCT_SECTIONS.length - 1 && section.betweenHighlights && section.betweenHighlights.length
-          ? `
-          <div class="catalog-mid-ribbon" aria-label="Product highlights">
-            ${section.betweenHighlights
-              .map(
-                (hl) => `
-              <div class="mid-ribbon-pill">
-                <strong>${escapeHtml(hl.label)}</strong>
-                <span>${escapeHtml(hl.note)}</span>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        `
-          : "";
-
-      return `
-        <section class="catalog-group" data-group="${escapeHtml(section.id)}">
-          <div class="catalog-group-header">
-            <div class="catalog-group-heading">
-              <span class="catalog-group-step">${escapeHtml(section.step)}</span>
-              <div>
-                <h3 class="catalog-group-title">${escapeHtml(section.title)}</h3>
-                <p class="catalog-group-sub">${escapeHtml(section.subtitle)}</p>
-              </div>
-            </div>
-            <div class="catalog-group-tags">
-              ${(section.highlights || [])
-                .map((tag) => `<span class="group-quality-tag">${escapeHtml(tag)}</span>`)
-                .join("")}
-            </div>
-          </div>
-          <div class="product-cards-grid">
-            ${sectionItems.map((prod) => renderProductCard(prod)).join("")}
-          </div>
-        </section>
-        ${betweenHtml}
-      `;
-    }).join("");
   }
 
   function updateBasketUI() {
     const totalCount = state.basket.reduce((sum, item) => sum + item.qty, 0);
-    basketCount.textContent = String(totalCount);
+    if (basketCount) {
+      basketCount.textContent = String(totalCount);
+    }
+
+    if (!basketItemsContainer || !basketFooter) return;
 
     if (state.basket.length === 0) {
       basketItemsContainer.innerHTML = `
@@ -372,9 +356,9 @@
             <span>${escapeHtml(item.meta)}</span>
           </div>
           <div class="qty-controls">
-            <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="-1" aria-label="Decrease quantity">&minus;</button>
+            <button type="button" class="qty-btn" data-qty-id="${escapeHtml(item.id)}" data-delta="-1" aria-label="Decrease quantity">&minus;</button>
             <span class="qty-val">${item.qty}</span>
-            <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="1" aria-label="Increase quantity">+</button>
+            <button type="button" class="qty-btn" data-qty-id="${escapeHtml(item.id)}" data-delta="1" aria-label="Increase quantity">+</button>
           </div>
         </div>
       `
@@ -382,51 +366,9 @@
       .join("");
   }
 
-  function renderCertificates() {
-    if (!certificatesGrid || typeof CERTIFICATES === "undefined") return;
-    certificatesGrid.innerHTML = CERTIFICATES.map(
-      (cert) => `
-      <article class="cert-card${cert.idPending ? " is-pending" : ""}">
-        <div>
-          <div class="cert-card-top">
-            <span class="cert-badge">${escapeHtml(cert.badge)}</span>
-            <span class="cert-verified${cert.idPending ? " is-pending" : ""}">${
-              cert.idPending ? "ID Updating" : "&#10003; Verified"
-            }</span>
-          </div>
-          <h4 class="cert-title">${escapeHtml(cert.title)}</h4>
-          <p class="cert-number${cert.idPending ? " is-pending" : ""}">${escapeHtml(cert.number)}</p>
-          <p class="cert-summary">${escapeHtml(cert.summary)}</p>
-        </div>
-        <div class="cert-actions">
-          <button
-            type="button"
-            class="btn btn-outline btn-sm btn-view-cert"
-            data-cert-view="${cert.id}"
-          >
-            View Details
-          </button>
-          ${
-            cert.idPending
-              ? ""
-              : `<button
-            type="button"
-            class="btn btn-ghost btn-sm btn-copy-cert"
-            data-cert-copy="${cert.id}"
-            aria-label="Copy ${escapeHtml(cert.title)} number"
-          >
-            Copy ID
-          </button>`
-          }
-        </div>
-      </article>
-    `
-    ).join("");
-  }
-
   function openCertModal(certId) {
-    if (!certModal || typeof CERTIFICATES === "undefined") return;
-    const cert = CERTIFICATES.find((c) => c.id === certId);
+    if (!certModal) return;
+    const cert = CERTIFICATES[certId];
     if (!cert) return;
 
     activeCertificate = cert;
@@ -468,12 +410,13 @@
     certModalBackdrop.classList.remove("open");
     certModal.setAttribute("aria-hidden", "true");
     certModalBackdrop.setAttribute("aria-hidden", "true");
-    if (!basketDrawer.classList.contains("open")) {
+    if (!basketDrawer || !basketDrawer.classList.contains("open")) {
       document.body.style.overflow = "";
     }
   }
 
   function openDrawer() {
+    if (!basketDrawer || !drawerBackdrop) return;
     basketDrawer.classList.add("open");
     drawerBackdrop.classList.add("open");
     basketDrawer.setAttribute("aria-hidden", "false");
@@ -482,6 +425,7 @@
   }
 
   function closeDrawer() {
+    if (!basketDrawer || !drawerBackdrop) return;
     basketDrawer.classList.remove("open");
     drawerBackdrop.classList.remove("open");
     basketDrawer.setAttribute("aria-hidden", "true");
@@ -491,7 +435,7 @@
 
   function openExternalUrl(url) {
     const popup = window.open(url, "_blank", "noopener,noreferrer");
-    if (!popup && window.location) {
+    if (!popup) {
       window.location.href = url;
     }
   }
@@ -502,11 +446,8 @@
         await navigator.clipboard.writeText(text);
         return true;
       } catch {
-        // Fall through to legacy textarea copy (works on file:// & older mobile browsers)
+        // Fallback below
       }
-    }
-    if (typeof document.createElement !== "function" || !document.execCommand) {
-      return false;
     }
     const ta = document.createElement("textarea");
     ta.value = text;
@@ -527,21 +468,25 @@
 
   function setSoupFilter(filter) {
     state.soupFilter = filter;
-    soupFilterTabs.querySelectorAll(".filter-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.filter === filter);
-    });
+    if (soupFilterTabs) {
+      soupFilterTabs.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === filter);
+      });
+    }
     soupTierButtons.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.soupTier === filter);
     });
-    renderSoups();
+    filterSoups();
   }
 
   function setProductFilter(filter) {
     state.productFilter = filter;
-    productFilterTabs.querySelectorAll(".filter-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.filter === filter);
-    });
-    renderProducts();
+    if (productFilterTabs) {
+      productFilterTabs.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === filter);
+      });
+    }
+    filterProducts();
   }
 
   function escapeHtml(value) {
@@ -554,32 +499,36 @@
   }
 
   function bindEvents() {
-    // Header scroll elevation
     window.addEventListener(
       "scroll",
       () => {
-        siteHeader.classList.toggle("scrolled", window.scrollY > 12);
+        if (siteHeader) {
+          siteHeader.classList.toggle("scrolled", window.scrollY > 12);
+        }
       },
       { passive: true }
     );
 
-    // Mobile Menu Toggle + outside click & Escape close
     function closeMobileNav() {
+      if (!mainNav || !mobileMenuBtn) return;
       mainNav.classList.remove("open");
       mobileMenuBtn.setAttribute("aria-expanded", "false");
     }
 
-    mobileMenuBtn.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("open");
-      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
-    });
+    if (mobileMenuBtn && mainNav) {
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
 
-    mainNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMobileNav);
-    });
+      mainNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMobileNav);
+      });
+    }
 
     document.addEventListener("click", (event) => {
       if (
+        mainNav &&
         mainNav.classList.contains("open") &&
         siteHeader &&
         typeof siteHeader.contains === "function" &&
@@ -589,29 +538,39 @@
       }
     });
 
-    // Soup Filter Tabs, Tier Cards & Search
-    soupFilterTabs.addEventListener("click", (event) => {
-      const btn = event.target.closest(".filter-btn");
-      if (!btn) return;
-      setSoupFilter(btn.dataset.filter);
-    });
+    if (soupFilterTabs) {
+      soupFilterTabs.addEventListener("click", (event) => {
+        const btn = event.target.closest(".filter-btn");
+        if (!btn) return;
+        setSoupFilter(btn.dataset.filter);
+      });
+    }
 
     soupTierButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextFilter = state.soupFilter === btn.dataset.soupTier ? "all" : btn.dataset.soupTier;
         setSoupFilter(nextFilter);
-        if (typeof soupFilterTabs.scrollIntoView === "function") {
+        if (soupFilterTabs && typeof soupFilterTabs.scrollIntoView === "function") {
           soupFilterTabs.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
       });
     });
 
-    soupSearchInput.addEventListener("input", (event) => {
-      state.soupQuery = event.target.value;
-      renderSoups();
-    });
+    if (soupSearchInput) {
+      soupSearchInput.addEventListener("input", (event) => {
+        state.soupQuery = event.target.value;
+        filterSoups();
+      });
+    }
 
-    // Showcase Cards -> Jump to matching Product Category
+    if (resetSoupFilterBtn) {
+      resetSoupFilterBtn.addEventListener("click", () => {
+        state.soupQuery = "";
+        if (soupSearchInput) soupSearchInput.value = "";
+        setSoupFilter("all");
+      });
+    }
+
     if (showcaseGrid) {
       showcaseGrid.addEventListener("click", (event) => {
         const card = event.target.closest("[data-product-cat]");
@@ -620,75 +579,68 @@
       });
     }
 
-    // Product Filter Tabs & Search
-    productFilterTabs.addEventListener("click", (event) => {
-      const btn = event.target.closest(".filter-btn");
-      if (!btn) return;
-      setProductFilter(btn.dataset.filter);
-    });
-
-    productSearchInput.addEventListener("input", (event) => {
-      state.productQuery = event.target.value;
-      renderProducts();
-    });
-
-    // Add to Enquiry / Reset Filter Delegation (Soups)
-    soupGrid.addEventListener("click", (event) => {
-      const resetBtn = event.target.closest("#resetSoupFilterBtn");
-      if (resetBtn) {
-        state.soupQuery = "";
-        soupSearchInput.value = "";
-        setSoupFilter("all");
-        return;
-      }
-      const btn = event.target.closest("[data-add-type='soup']");
-      if (!btn) return;
-      const soup = SOUP_VARIETIES.find((s) => s.id === btn.dataset.id);
-      if (!soup) return;
-      addToBasket({
-        id: soup.id,
-        name: soup.name,
-        meta: getSoupPackLabel(soup),
-        unit: "kg"
+    if (productFilterTabs) {
+      productFilterTabs.addEventListener("click", (event) => {
+        const btn = event.target.closest(".filter-btn");
+        if (!btn) return;
+        setProductFilter(btn.dataset.filter);
       });
-    });
+    }
 
-    // Add to Enquiry / Reset Filter Delegation (Food Products)
-    productGrid.addEventListener("click", (event) => {
-      const resetBtn = event.target.closest("#resetProductFilterBtn");
-      if (resetBtn) {
+    if (productSearchInput) {
+      productSearchInput.addEventListener("input", (event) => {
+        state.productQuery = event.target.value;
+        filterProducts();
+      });
+    }
+
+    if (resetProductFilterBtn) {
+      resetProductFilterBtn.addEventListener("click", () => {
         state.productQuery = "";
-        productSearchInput.value = "";
+        if (productSearchInput) productSearchInput.value = "";
         setProductFilter("all");
-        return;
-      }
-      const btn = event.target.closest("[data-add-type='product']");
-      if (!btn) return;
-      const prod = FOOD_PRODUCTS.find((p) => p.id === btn.dataset.id);
-      if (!prod) return;
-      const packType = prod.unit === "bundle" ? "Bundle Packs" : "Kg Packs";
-      addToBasket({
-        id: prod.id,
-        name: prod.name,
-        meta: `${prod.categoryLabel} • ${packType}`,
-        unit: prod.unit || "kg"
       });
-    });
+    }
 
-    // Basket Drawer Controls
-    openBasketBtn.addEventListener("click", openDrawer);
-    closeBasketBtn.addEventListener("click", closeDrawer);
-    drawerBackdrop.addEventListener("click", closeDrawer);
+    if (soupGrid) {
+      soupGrid.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-add-type='soup']");
+        if (!btn) return;
+        addToBasket({
+          id: btn.dataset.id,
+          name: btn.dataset.name,
+          meta: btn.dataset.meta,
+          unit: btn.dataset.unit || "kg"
+        });
+      });
+    }
+
+    if (productGrid) {
+      productGrid.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-add-type='product']");
+        if (!btn) return;
+        addToBasket({
+          id: btn.dataset.id,
+          name: btn.dataset.name,
+          meta: btn.dataset.meta,
+          unit: btn.dataset.unit || "kg"
+        });
+      });
+    }
+
+    if (openBasketBtn) openBasketBtn.addEventListener("click", openDrawer);
+    if (closeBasketBtn) closeBasketBtn.addEventListener("click", closeDrawer);
+    if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeDrawer);
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         if (certModal && certModal.classList.contains("open")) {
           closeCertModal();
         }
-        if (basketDrawer.classList.contains("open")) {
+        if (basketDrawer && basketDrawer.classList.contains("open")) {
           closeDrawer();
         }
-        if (mainNav.classList.contains("open")) {
+        if (mainNav && mainNav.classList.contains("open")) {
           closeMobileNav();
         }
       }
@@ -702,8 +654,8 @@
           return;
         }
         const copyBtn = event.target.closest("[data-cert-copy]");
-        if (copyBtn && typeof CERTIFICATES !== "undefined") {
-          const cert = CERTIFICATES.find((c) => c.id === copyBtn.dataset.certCopy);
+        if (copyBtn) {
+          const cert = CERTIFICATES[copyBtn.dataset.certCopy];
           if (!cert) return;
           const ok = await copyTextToClipboard(cert.number);
           showToast(ok ? `Copied ${cert.number}` : cert.number);
@@ -711,12 +663,9 @@
       });
     }
 
-    if (closeCertModalBtn) {
-      closeCertModalBtn.addEventListener("click", closeCertModal);
-    }
-    if (certModalBackdrop) {
-      certModalBackdrop.addEventListener("click", closeCertModal);
-    }
+    if (closeCertModalBtn) closeCertModalBtn.addEventListener("click", closeCertModal);
+    if (certModalBackdrop) certModalBackdrop.addEventListener("click", closeCertModal);
+
     if (modalCopyCertBtn) {
       modalCopyCertBtn.addEventListener("click", async () => {
         if (!activeCertificate) return;
@@ -724,6 +673,7 @@
         showToast(ok ? `Copied ${activeCertificate.number}` : activeCertificate.number);
       });
     }
+
     if (modalRequestCertBtn) {
       modalRequestCertBtn.addEventListener("click", () => {
         if (!activeCertificate) return;
@@ -734,35 +684,41 @@
       });
     }
 
-    basketItemsContainer.addEventListener("click", (event) => {
-      const browseBtn = event.target.closest("#drawerBrowseBtn");
-      if (browseBtn) {
-        closeDrawer();
-        const soupsEl = document.getElementById("soups");
-        if (soupsEl && typeof soupsEl.scrollIntoView === "function") {
-          soupsEl.scrollIntoView({ behavior: "smooth" });
+    if (basketItemsContainer) {
+      basketItemsContainer.addEventListener("click", (event) => {
+        const browseBtn = event.target.closest("#drawerBrowseBtn");
+        if (browseBtn) {
+          closeDrawer();
+          const soupsEl = document.getElementById("soups");
+          if (soupsEl && typeof soupsEl.scrollIntoView === "function") {
+            soupsEl.scrollIntoView({ behavior: "smooth" });
+          }
+          return;
         }
-        return;
-      }
-      const btn = event.target.closest("[data-qty-id]");
-      if (!btn) return;
-      updateQty(btn.dataset.qtyId, Number(btn.dataset.delta));
-    });
+        const btn = event.target.closest("[data-qty-id]");
+        if (!btn) return;
+        updateQty(btn.dataset.qtyId, Number(btn.dataset.delta));
+      });
+    }
 
-    clearBasketBtn.addEventListener("click", clearBasket);
+    if (clearBasketBtn) clearBasketBtn.addEventListener("click", clearBasket);
 
-    copyEnquiryBtn.addEventListener("click", async () => {
-      if (state.basket.length === 0) return;
-      const text = formatEnquiryMessage().replace(/\*/g, "");
-      const ok = await copyTextToClipboard(text);
-      showToast(ok ? "Enquiry list copied to clipboard" : "Unable to copy — use Send on WhatsApp");
-    });
+    if (copyEnquiryBtn) {
+      copyEnquiryBtn.addEventListener("click", async () => {
+        if (state.basket.length === 0) return;
+        const text = formatEnquiryMessage().replace(/\*/g, "");
+        const ok = await copyTextToClipboard(text);
+        showToast(ok ? "Enquiry list copied to clipboard" : "Unable to copy — use Send on WhatsApp");
+      });
+    }
 
-    checkoutWhatsappBtn.addEventListener("click", () => {
-      if (state.basket.length === 0) return;
-      const msg = encodeURIComponent(formatEnquiryMessage());
-      openExternalUrl(`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${msg}`);
-    });
+    if (checkoutWhatsappBtn) {
+      checkoutWhatsappBtn.addEventListener("click", () => {
+        if (state.basket.length === 0) return;
+        const msg = encodeURIComponent(formatEnquiryMessage());
+        openExternalUrl(`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${msg}`);
+      });
+    }
 
     if (tradeEnquireBtn && enquiryTypeSelect) {
       tradeEnquireBtn.addEventListener("click", () => {
@@ -770,56 +726,59 @@
       });
     }
 
-    // Direct Contact Form -> WhatsApp or Email
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const payload = readContactForm();
-      if (!payload) return;
+    if (contactForm) {
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const payload = readContactForm();
+        if (!payload) return;
 
-      const text = encodeURIComponent(
-        [
-          `Hello *${BUSINESS_CONFIG.companyName} (${BUSINESS_CONFIG.brandName})*,`,
-          ``,
-          `*Name / Business:* ${payload.name}`,
-          `*Phone:* ${payload.phone}`,
-          `*Enquiry Type:* ${payload.type}`,
-          payload.city ? `*City / Country:* ${payload.city}` : null,
-          `*Message:* ${payload.message}`
-        ]
-          .filter(Boolean)
-          .join("\n")
-      );
+        const text = encodeURIComponent(
+          [
+            `Hello *${BUSINESS_CONFIG.companyName} (${BUSINESS_CONFIG.brandName})*,`,
+            ``,
+            `*Name / Business:* ${payload.name}`,
+            `*Phone:* ${payload.phone}`,
+            `*Enquiry Type:* ${payload.type}`,
+            payload.city ? `*City / Country:* ${payload.city}` : null,
+            `*Message:* ${payload.message}`
+          ]
+            .filter(Boolean)
+            .join("\n")
+        );
 
-      openExternalUrl(`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${text}`);
-      showToast("Opening WhatsApp with your enquiry...");
-    });
+        openExternalUrl(`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${text}`);
+        showToast("Opening WhatsApp with your enquiry...");
+      });
+    }
 
-    sendEmailBtn.addEventListener("click", () => {
-      const payload = readContactForm();
-      if (!payload) return;
+    if (sendEmailBtn) {
+      sendEmailBtn.addEventListener("click", () => {
+        const payload = readContactForm();
+        if (!payload) return;
 
-      const subject = encodeURIComponent(`Suvaii / Vijai Enterprises Enquiry - ${payload.type}`);
-      const body = encodeURIComponent(
-        [
-          `Name / Business: ${payload.name}`,
-          `Phone: ${payload.phone}`,
-          `Enquiry Type: ${payload.type}`,
-          payload.city ? `City / Country: ${payload.city}` : "",
-          ``,
-          `Requirement:`,
-          payload.message
-        ]
-          .filter((line, i) => line !== "" || i === 4)
-          .join("\n")
-      );
+        const subject = encodeURIComponent(`Suvaii / Vijai Enterprises Enquiry - ${payload.type}`);
+        const body = encodeURIComponent(
+          [
+            `Name / Business: ${payload.name}`,
+            `Phone: ${payload.phone}`,
+            `Enquiry Type: ${payload.type}`,
+            payload.city ? `City / Country: ${payload.city}` : "",
+            ``,
+            `Requirement:`,
+            payload.message
+          ]
+            .filter((line, i) => line !== "" || i === 4)
+            .join("\n")
+        );
 
-      const recipient = BUSINESS_CONFIG.enquiryEmail || BUSINESS_CONFIG.email;
-      const ccParam =
-        BUSINESS_CONFIG.email && BUSINESS_CONFIG.email !== recipient
-          ? `cc=${encodeURIComponent(BUSINESS_CONFIG.email)}&`
-          : "";
-      window.location.href = `mailto:${recipient}?${ccParam}subject=${subject}&body=${body}`;
-    });
+        const recipient = BUSINESS_CONFIG.enquiryEmail || BUSINESS_CONFIG.email;
+        const ccParam =
+          BUSINESS_CONFIG.email && BUSINESS_CONFIG.email !== recipient
+            ? `cc=${encodeURIComponent(BUSINESS_CONFIG.email)}&`
+            : "";
+        window.location.href = `mailto:${recipient}?${ccParam}subject=${subject}&body=${body}`;
+      });
+    }
   }
 
   function readContactForm() {
@@ -851,10 +810,10 @@
     if (currentYearEl) {
       currentYearEl.textContent = String(new Date().getFullYear());
     }
-    renderSoups();
-    renderProducts();
-    renderCertificates();
+    syncAddButtons();
     updateBasketUI();
+    filterSoups();
+    filterProducts();
     bindEvents();
   }
 
