@@ -1960,6 +1960,18 @@ textarea {
 
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
+  .brand-logo-img {
+    height: 46px;
+  }
+
+  .main-nav {
+    gap: 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.88rem;
+  }
+
   .soup-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2074,7 +2086,9 @@ textarea {
   }
 
   .brand-logo-img {
-    height: 40px;
+    height: 38px;
+    max-width: calc(100vw - 140px);
+    object-fit: contain;
   }
 
   .basket-btn {
