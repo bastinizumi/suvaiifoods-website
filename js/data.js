@@ -12,7 +12,7 @@ const BUSINESS_CONFIG = {
   whatsappNumber: "919080440677",
   phoneDisplay: "+91 90804 40677",
   email: "info@suvaiifoods.com",
-  enquiryEmail: "inquiry@suvaiifoods.com",
+  enquiryEmail: "enquiry@suvaiifoods.com",
   address: "192, Vanniyar Street, Padi, Chennai - 600050",
   established: "11/12/2010",
   gstin: "33BJBPS3963F1Z7",
@@ -232,7 +232,7 @@ const FOOD_PRODUCTS = [
     category: "breads",
     categoryLabel: "Breads & Instant",
     image: "assets/images/prod-01-rte-chappathi.jpg",
-    description: "Soft, hygienically packed ready-to-eat chappathis ideal for homes, hostels, and catering.",
+    description: "Soft, hygienically packed ready-to-eat chappathis ideal for industrial canteens, hotels, hostels, and catering.",
     supplyNote: "Bulk & Kg Supply"
   },
   {

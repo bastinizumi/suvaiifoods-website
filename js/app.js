@@ -203,7 +203,6 @@
           <article class="soup-card">
             <div>
               <div class="soup-card-top">
-                <span class="soup-num">#${String(soup.number).padStart(2, "0")}</span>
                 <span class="pill-badge ${pillClass}">${categoryText}</span>
               </div>
               <h3 class="soup-name">${escapeHtml(soup.name)}</h3>
