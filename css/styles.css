@@ -945,16 +945,20 @@ textarea {
 }
 
 .product-grid,
+.product-grid.is-grouped {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
 .product-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.3rem;
 }
 
-.product-grid.is-grouped {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem;
+.product-cards-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .catalog-group {
@@ -2177,7 +2181,6 @@ textarea {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .product-grid,
   .product-cards-grid,
   .certificates-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2429,8 +2432,8 @@ textarea {
     font-size: 1rem;
   }
 
-  .product-grid,
   .product-cards-grid,
+  .product-cards-grid.cols-2,
   .catalog-mid-ribbon,
   .certificates-grid,
   .credentials-grid,
