@@ -78,12 +78,12 @@
     "cert-gem": {
       id: "cert-gem",
       badge: "GeM Portal",
-      title: "GeM Seller Registration",
-      number: "ID Updating Soon",
-      idPending: true, // TODO: Replace with verified GeM Seller ID once shared by client
+      title: "GeM",
+      number: "Government e-Marketplace",
+      idPending: true,
       authority: "Government e-Marketplace (GeM), Govt. of India",
       details: [
-        { label: "GeM Seller ID", value: "ID Updating Soon (Pending Client Confirmation)" },
+        { label: "Portal", value: "GeM (Government e-Marketplace)" },
         { label: "Registered Firm", value: "VIJAI ENTERPRISES (Proprietorship)" },
         { label: "Brand Supply", value: "Suvaii" },
         { label: "Supply Focus", value: "Pan-India Industrial Canteens, Hotels & Institutional Buyers" },
