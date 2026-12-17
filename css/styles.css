@@ -216,6 +216,15 @@ textarea {
   transform: translateY(-1px);
 }
 
+.basket-icon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.basket-btn:hover .basket-icon {
+  transform: scale(1.08);
+}
+
 .basket-badge {
   display: inline-flex;
   align-items: center;
