@@ -1131,6 +1131,10 @@ textarea {
   background: radial-gradient(circle at center, #d4d6d5 0%, #a9acab 100%);
 }
 
+.product-thumb.thumb-moringa {
+  background: linear-gradient(180deg, #5b3b1e 0%, #3d2c1e 55%, #7e8fa1 100%);
+}
+
 .product-sno {
   position: absolute;
   top: 0.75rem;
