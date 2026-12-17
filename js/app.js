@@ -85,7 +85,7 @@
       details: [
         { label: "GeM Seller ID", value: "ID Updating Soon (Pending Client Confirmation)" },
         { label: "Registered Firm", value: "VIJAI ENTERPRISES (Proprietorship)" },
-        { label: "Brand Supplied", value: "Suvaii" },
+        { label: "Brand Supply", value: "Suvaii" },
         { label: "Supply Focus", value: "Pan-India Industrial Canteens, Hotels & Institutional Buyers" },
         { label: "Registered Address", value: "192, Vanniyar Street, Padi, Chennai - 600050" }
       ],
