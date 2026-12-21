@@ -1132,6 +1132,10 @@ textarea {
   height: 260px;
 }
 
+[data-group="appalam"] .product-thumb {
+  height: 220px;
+}
+
 .product-thumb.thumb-fit {
   display: flex;
   align-items: center;
@@ -1162,6 +1166,10 @@ textarea {
 
 .product-thumb.thumb-moringa {
   background: linear-gradient(180deg, #5b3b1e 0%, #3d2c1e 55%, #7e8fa1 100%);
+}
+
+.product-thumb.thumb-masala-appalam {
+  background: radial-gradient(circle at center, #a7aeb4 0%, #6f777f 100%);
 }
 
 .product-sno {
@@ -2551,7 +2559,8 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .product-cards-grid.cols-2 .product-thumb {
+  .product-cards-grid.cols-2 .product-thumb,
+  [data-group="appalam"] .product-thumb {
     height: 225px;
   }
 
