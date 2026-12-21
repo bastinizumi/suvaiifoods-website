@@ -399,7 +399,27 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.purity-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.55rem;
+}
+
+.purity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--forest-dark);
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
 }
 
 .hero-trust-row {
@@ -1367,6 +1387,50 @@ textarea {
   display: block;
   font-size: 0.82rem;
   color: var(--muted);
+}
+
+.purity-promise-box {
+  margin-top: 1.15rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-gold);
+  border-left: 4px solid var(--forest);
+  box-shadow: var(--shadow-sm);
+}
+
+.purity-promise-head {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--forest-dark);
+  margin-bottom: 0.55rem;
+}
+
+.purity-promise-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.purity-promise-tags span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(31, 107, 36, 0.09);
+  color: var(--forest);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.purity-promise-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .quality-steps-card {
