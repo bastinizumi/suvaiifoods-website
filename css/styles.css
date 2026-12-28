@@ -417,9 +417,9 @@ textarea {
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--forest-dark);
-  background: var(--gold-soft);
-  border: 1px solid var(--border-gold);
+  color: var(--crimson);
+  background: var(--crimson-soft);
+  border: 1px solid rgba(214, 11, 5, 0.25);
 }
 
 .hero-trust-row {
@@ -1441,8 +1441,9 @@ textarea {
   align-items: center;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  background: rgba(31, 107, 36, 0.09);
-  color: var(--forest);
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  border: 1px solid rgba(214, 11, 5, 0.25);
   font-size: 0.82rem;
   font-weight: 700;
 }
