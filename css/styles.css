@@ -1172,6 +1172,10 @@ textarea {
   background: radial-gradient(circle at center, #a7aeb4 0%, #6f777f 100%);
 }
 
+.product-thumb.thumb-bakery {
+  background: radial-gradient(circle at center, #ece7de 0%, #dad2c4 100%);
+}
+
 .product-sno {
   position: absolute;
   top: 0.75rem;
