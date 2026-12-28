@@ -1176,6 +1176,10 @@ textarea {
   background: radial-gradient(circle at center, #ece7de 0%, #dad2c4 100%);
 }
 
+.product-thumb.thumb-bajji {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1ea 62%, #8c622d 100%);
+}
+
 .product-sno {
   position: absolute;
   top: 0.75rem;
