@@ -1158,7 +1158,11 @@ textarea {
 }
 
 .product-thumb.thumb-poo {
-  background: radial-gradient(circle at center, #2d2b27 0%, #151412 100%);
+  background: #ffffff;
+}
+
+.product-thumb.thumb-poo img {
+  box-shadow: none;
 }
 
 .product-thumb.thumb-vadagam {
