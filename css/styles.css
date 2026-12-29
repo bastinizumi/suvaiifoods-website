@@ -597,47 +597,97 @@ textarea {
   margin-inline: auto;
 }
 
-/* Soup Range Highlight Cards */
+/* Soup Range Highlight Cards & Feature Banner */
 .soups-section {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   background-color: var(--cream-alt);
 }
 
-.soups-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.22) 48%, rgba(247, 250, 246, 0.44) 100%),
-    url("../assets/images/soup-section-bg.jpg");
-  background-size: cover;
-  background-position: center 35%;
-  background-repeat: no-repeat;
+.soup-feature-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  background: var(--surface);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2rem;
 }
 
-.soups-section .section-header-split > div:first-child {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(8px);
-  padding: 1.2rem 1.4rem;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: var(--shadow-sm);
+.soup-feature-media {
+  position: relative;
+  min-height: 290px;
+  background: #eceee9;
 }
 
-.soups-section .tier-card,
-.soups-section .soup-card {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(6px);
+.soup-feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
-.soups-section .filter-btn:not(.active),
-.soups-section .search-box input {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(6px);
+.soup-feature-body {
+  padding: 1.75rem 1.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  background: linear-gradient(155deg, #ffffff 0%, var(--forest-soft) 100%);
+}
+
+.soup-feature-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--forest-dark);
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.soup-feature-body h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.25;
+  color: var(--forest-dark);
+}
+
+.soup-feature-body p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.soup-feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.soup-feature-tags span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  border: 1px solid rgba(214, 11, 5, 0.25);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.soup-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
 }
 
 .soup-tiers {
@@ -2412,14 +2462,13 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .soups-section::before {
-    inset: 0 0 auto 0;
-    height: 540px;
-    background-image:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.16) 55%, #f7faf6 98%),
-      url("../assets/images/soup-section-bg.jpg");
-    background-size: cover;
-    background-position: 55% center;
+  .soup-feature-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .soup-feature-media {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 
   .main-nav {
@@ -2566,14 +2615,16 @@ textarea {
     gap: 0.75rem;
   }
 
-  .soups-section::before {
-    height: 410px;
-    background-position: 56% top;
+  .soup-feature-banner {
+    margin-bottom: 1.5rem;
   }
 
-  .soups-section .section-header-split > div:first-child {
-    padding: 1rem 1.05rem;
-    background: rgba(255, 255, 255, 0.8);
+  .soup-feature-body {
+    padding: 1.2rem 1.15rem;
+  }
+
+  .soup-feature-actions .btn {
+    width: 100%;
   }
 
   .tier-card {
