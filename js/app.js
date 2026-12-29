@@ -11,9 +11,8 @@
     whatsappNumber: "919080440677",
     phoneDisplay: "+91 90804 40677",
     landline: "044-46056117",
-    email: "info@suvaiifoods.com",
-    enquiryEmail: "enquiry@suvaiifoods.com",
-    altEmail: "vijai_cloud9@yahoo.com"
+    email: "vijai_cloud9@yahoo.com",
+    enquiryEmail: "vijai_cloud9@yahoo.com"
   };
 
   const CERTIFICATES = {
