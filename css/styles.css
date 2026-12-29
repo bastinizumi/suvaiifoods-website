@@ -1050,14 +1050,15 @@ textarea {
 }
 
 .group-quality-tag {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-  padding: 0.3rem 0.78rem;
+  padding: 0.34rem 0.86rem;
   border-radius: 999px;
-  background: var(--ink);
+  background: linear-gradient(135deg, #064d03 0%, #072405 100%);
   color: #ffffff;
   border: 1.5px solid var(--gold);
+  box-shadow: 0 3px 10px rgba(6, 77, 3, 0.22);
 }
 
 .catalog-mid-ribbon {
