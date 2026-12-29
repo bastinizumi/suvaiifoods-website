@@ -598,6 +598,48 @@ textarea {
 }
 
 /* Soup Range Highlight Cards */
+.soups-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--cream-alt);
+}
+
+.soups-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.22) 48%, rgba(247, 250, 246, 0.44) 100%),
+    url("../assets/images/soup-section-bg.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+}
+
+.soups-section .section-header-split > div:first-child {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-sm);
+}
+
+.soups-section .tier-card,
+.soups-section .soup-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+}
+
+.soups-section .filter-btn:not(.active),
+.soups-section .search-box input {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+}
+
 .soup-tiers {
   display: grid;
   grid-template-columns: repeat(2, minmax(195px, 235px));
@@ -2370,6 +2412,16 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .soups-section::before {
+    inset: 0 0 auto 0;
+    height: 540px;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.16) 55%, #f7faf6 98%),
+      url("../assets/images/soup-section-bg.jpg");
+    background-size: cover;
+    background-position: 55% center;
+  }
+
   .main-nav {
     position: absolute;
     top: 100%;
@@ -2512,6 +2564,16 @@ textarea {
     grid-template-columns: 1fr 1fr;
     width: 100%;
     gap: 0.75rem;
+  }
+
+  .soups-section::before {
+    height: 410px;
+    background-position: 56% top;
+  }
+
+  .soups-section .section-header-split > div:first-child {
+    padding: 1rem 1.05rem;
+    background: rgba(255, 255, 255, 0.8);
   }
 
   .tier-card {
