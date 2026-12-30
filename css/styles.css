@@ -1274,7 +1274,11 @@ textarea {
 }
 
 .product-thumb.thumb-masala-appalam {
-  background: radial-gradient(circle at center, #a7aeb4 0%, #6f777f 100%);
+  background: #ffffff;
+}
+
+.product-thumb.thumb-masala-appalam img {
+  box-shadow: none;
 }
 
 .product-thumb.thumb-bakery {
